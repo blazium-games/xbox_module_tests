@@ -1,11 +1,24 @@
 extends "res://tests/support/xbox_test_base.gd"
 
-const SOURCE_ROOT_FROM_TEST_HOST := "../blazium"
+func _engine_root() -> String:
+	var exe_dir := OS.get_executable_path().get_base_dir()
+	var from_bin := exe_dir.get_base_dir()
+	var candidates := PackedStringArray([
+		from_bin,
+		ProjectSettings.globalize_path("res://").path_join("../target_blazium").simplify_path(),
+		ProjectSettings.globalize_path("res://").path_join("../blazium").simplify_path(),
+	])
+	for root in candidates:
+		if FileAccess.file_exists(root.path_join("modules/xbox_module/gdk/gdk_presence.h")):
+			return root
+	return ""
 
 
 func _read_repo_source(relative_path: String) -> String:
-	var test_root := ProjectSettings.globalize_path("res://")
-	var repo_root := test_root.path_join(SOURCE_ROOT_FROM_TEST_HOST).simplify_path()
+	var repo_root := _engine_root()
+	if repo_root.is_empty():
+		pending("xbox_module sources not found next to the editor binary or ../target_blazium")
+		return ""
 	var source_path := repo_root.path_join(relative_path).simplify_path()
 	assert_true(FileAccess.file_exists(source_path), "source file exists: %s" % relative_path)
 	if not FileAccess.file_exists(source_path):
