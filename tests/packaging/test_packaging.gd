@@ -29,4 +29,4 @@ func test_xbox_editor_plugin_registered_in_editor_build() -> void:
 	if not ClassDB.class_exists("XboxEditorPlugin"):
 		pending("XboxEditorPlugin only available in editor builds with xbox_module")
 		return
-	assert_true(ClassDB.can_instantiate("XboxEditorPlugin") == false, "editor plugins are not instantiable via ClassDB")
+	assert_true(ClassDB.is_parent_class("XboxEditorPlugin", "EditorPlugin"), "XboxEditorPlugin should inherit EditorPlugin")
