@@ -1,5 +1,37 @@
 # xbox_module_tests
 
+<p align="center"><img src=".github/readme/card.png" width="100%" alt="Microsoft GDK module tests for Blazium Engine"></p>
+
+**Microsoft GDK:** Microsoft GDK for PC and Xbox: Xbox services sign-in and achievements. Off by default.
+
+Main classes: `GDK`, `GDKResult`.
+
+## Watch it run
+
+<a href="https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-xbox-walkthrough.mp4"><img src=".github/readme/results.png" width="100%" alt="The Microsoft GDK tests running on Blazium 0.9.83"></a>
+
+Recorded on 2026-12-19 with the released Blazium 0.9.83 editor for Windows (Godot 4.8 line): **76 tests run, 16 checks passing, 85 failing.** [Watch the walkthrough](https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-xbox-walkthrough.mp4) (31 s). It shows the test files, the code of one test and the real run, with nothing typed by hand.
+
+> **Known issue:** The Microsoft GDK module is off by default. On the released 0.9.83 editor, which is built without it, 85 asserts fail because the GDK singleton is missing. Build with `module_xbox_module_enabled=yes` and the GDK installed to run these tests for real.
+
+Run the same tests yourself from this folder. The [Blazium CLI](https://blazium.app/download/cli) downloads the exact editor version and gives you its path, so you test on the same build as the recording:
+
+```bash
+blazium-cli install 0.9.83
+"$(blazium-cli editors path 0.9.83)" --headless --path . -s run_tests.gd
+```
+
+In PowerShell:
+
+```powershell
+blazium-cli install 0.9.83
+& (blazium-cli editors path 0.9.83) --headless --path . -s run_tests.gd
+```
+
+To try another build, install it by version number (`blazium-cli install <version>`) and pass that number to `editors path`. `blazium-cli editors` lists what you have installed.
+
+Read more: [Microsoft GDK on the Blazium blog](https://blazium.app/news/gdk-module).
+
 Autowork integration tests for the native Blazium [`xbox_module`](https://github.com/blazium-games/blazium/tree/xbox-module/modules/xbox_module).
 
 Ports GDK coverage from [XBOX-Godot-Sample](https://github.com/blazium-games/XBOX-Godot-Sample) to the engine's built-in Xbox module. Live Xbox Live scenarios are gated on environment variables so CI and local dev can run without credentials.
